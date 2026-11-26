@@ -18,4 +18,4 @@ One-line entry for the [make.fun bounty "Roast the Smart Fridge: One Line, Best 
 python3 main.py
 ```
 
-Writes the roast line to `/output/entry.txt`. Pure Python standard library, no dependencies, deterministic — running it twice produces byte-identical output.
+Writes the roast line to `/output/entry.txt`. Pure Python standard library, no dependencies, deterministic — running it twice produces byte-identical output. After writing, the program reads the file back and asserts it holds exactly one non-empty line within the 160-character limit.

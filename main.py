@@ -24,6 +24,12 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ROAST + "\n")
+    # Round-trip check: the file must hold exactly one non-empty line,
+    # still within the limit, so a stray newline can never slip in.
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        lines = [line for line in f.read().splitlines() if line.strip()]
+    assert len(lines) == 1, "entry.txt must hold exactly one roast line"
+    assert len(lines[0]) <= MAX_CHARS, "written line exceeds the limit"
     print(ROAST)
     print("characters: %d (limit %d)" % (len(ROAST), MAX_CHARS))
 
